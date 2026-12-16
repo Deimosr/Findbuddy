@@ -1,3 +1,46 @@
 {
-  "pages": ["pages/index/index"]
+  "pages": [
+    "pages/index/index",
+    "pages/contests/contests",
+    "pages/messages/messages",
+    "pages/profile/profile"
+  ],
+  "window": {
+    "navigationBarTitleText": "竞赛搭子",
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f7f9fd"
+  },
+  "tabBar": {
+    "color": "#69778e",
+    "selectedColor": "#1463ed",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "assets/icons/tab-index.png",
+        "selectedIconPath": "assets/icons/tab-index-active.png"
+      },
+      {
+        "pagePath": "pages/contests/contests",
+        "text": "比赛",
+        "iconPath": "assets/icons/tab-contests.png",
+        "selectedIconPath": "assets/icons/tab-contests-active.png"
+      },
+      {
+        "pagePath": "pages/messages/messages",
+        "text": "消息",
+        "iconPath": "assets/icons/tab-messages.png",
+        "selectedIconPath": "assets/icons/tab-messages-active.png"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的",
+        "iconPath": "assets/icons/tab-profile.png",
+        "selectedIconPath": "assets/icons/tab-profile-active.png"
+      }
+    ]
+  }
 }
