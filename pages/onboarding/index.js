@@ -113,6 +113,6 @@ Page({
   }catch(error){wx.showToast({title:'保存失败，请重试',icon:'none'});return}
   this.setData({step:8})
   wx.pageScrollTo({scrollTop:0,duration:0})
-  this.welcomeTimer=setTimeout(()=>this.goHome(),2550)
+  this.welcomeTimer=setTimeout(()=>this.goHome(),3250)
  }
 })
