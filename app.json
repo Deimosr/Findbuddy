@@ -1,5 +1,6 @@
 {
   "pages": [
+    "pages/onboarding/index",
     "pages/index/index",
     "pages/contests/contests",
     "pages/messages/messages",
