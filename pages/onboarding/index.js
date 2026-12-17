@@ -1,6 +1,5 @@
 const catalog = require('./catalog')
 const {slots, recognize} = require('./schedule')
-const storageKey = 'findbuddy.onboarding.v1'
 const home = '/pages/index/index'
 const titles = ['先认识一下你','你在哪所高校就读？','你想参加哪类竞赛？','你能为团队承担哪些工作？','这次参赛，你最看重什么？','什么时候方便一起备赛？','再认识你一点','确认你的组队画像']
 const goals = ['积累首次参赛经验','学习新技能','完成可展示作品','争取奖项','验证创业想法','参与科研实践','认识长期队友','看具体项目再定']
@@ -24,8 +23,9 @@ function skillsFor(p){
 }
 Page({
  data:{step:0,title:'',blocks:[],summary:[],ready:false,photos:[],reading:false,sheetStatus:'',profile:{realName:'',grade:'',major:'',phone:'',qq:'',wechat:'',school:'',campus:[],events:[],event:'',skills:[],goal:'',time:[],hours:''}},
- onLoad(){
-  if(wx.getStorageSync(storageKey)?.completed){this.goHome();return}
+ onLoad(options = {}){
+  this.replaying = options.preview === '1' && getApp().hasCompletedOnboarding()
+  if(getApp().hasCompletedOnboarding() && !this.replaying){this.goHome();return}
   this.refresh()
  },
  onUnload(){clearTimeout(this.welcomeTimer)},
@@ -109,7 +109,7 @@ Page({
   if(step<7){this.move(step+1);return}
   try{
    const {schoolQuery,eventQuery,majorPicked,customCampus,customCampuses,...answers}=profile
-   wx.setStorageSync(storageKey,{completed:true,profile:answers})
+   if(!this.replaying)wx.setStorageSync(getApp().onboardingKey,{completed:true,profile:answers})
   }catch(error){wx.showToast({title:'保存失败，请重试',icon:'none'});return}
   this.setData({step:8})
   wx.pageScrollTo({scrollTop:0,duration:0})

@@ -17,6 +17,12 @@ Page({
     })
   },
 
+  onShow() {
+    if (!getApp().hasCompletedOnboarding()) {
+      wx.reLaunch({ url: '/pages/onboarding/index' })
+    }
+  },
+
   onPublish() {
     wx.showToast({ title: '发布功能暂未开放', icon: 'none' })
   }
