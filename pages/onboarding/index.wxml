@@ -1,0 +1,50 @@
+<view wx:if="{{step === 8}}" class="welcome">
+  <image class="hello" src="./hello.jpg" mode="widthFix" aria-label="Hello"/>
+  <view class="name">哈喽，{{profile.realName}}</view>
+  <view class="welcome-text">欢迎加入 FindBuddy</view>
+  <button wx:if="{{navigationFailed}}" class="go retry" bindtap="goHome">进入首页</button>
+</view>
+<view wx:else class="shell">
+  <view class="masthead"><text class="brand">✳ FindBuddy</text><text class="muted">高校竞赛组队</text></view>
+  <view class="banner"><view>找到你的</view><view>竞赛搭子。</view></view>
+  <view class="card" wx:if="{{title}}">
+    <view class="muted">{{step < 6 ? '基础画像 ' + (step + 1) + ' / 6' : step === 6 ? '补充画像' : '画像预览'}}</view>
+    <view class="track"><view class="indicator" style="width:{{progress}}%"/></view>
+    <view class="title">{{title}}</view>
+    <view wx:if="{{step === 6}}" class="muted">以下均为选填，可以跳过。</view>
+    <view wx:if="{{step === 5}}" class="section">
+      <view class="label">从课表识别空闲时间</view>
+      <button class="album" disabled="{{reading}}" bindtap="pickPhotos">从相册选图</button>
+      <view class="muted center">可一次选择多张同一周的课表，自动合并有课时段。</view>
+      <view class="chips photo-row">
+        <view class="photo" wx:for="{{photos}}" wx:key="*this">
+          <image src="{{item}}" mode="aspectFit"/>
+          <button disabled="{{reading}}" data-index="{{index}}" bindtap="removePhoto" aria-label="移除课表">×</button>
+        </view>
+      </view>
+      <button class="go identify" disabled="{{reading || !photos.length}}" bindtap="readPhotos">{{reading ? '正在识别…' : '确定识别（' + photos.length + ' 张）'}}</button>
+      <view wx:if="{{sheetStatus}}" class="muted status">{{sheetStatus}}</view>
+    </view>
+    <view wx:for="{{blocks}}" wx:key="key" wx:for-item="block" class="section">
+      <view class="label">{{block.label}}</view>
+      <view wx:if="{{block.kind === 'choice'}}" class="chips">
+        <button wx:for="{{block.options}}" wx:key="value" class="chip {{item.active ? 'selected' : ''}}" data-key="{{block.key}}" data-value="{{item.value}}" bindtap="toggle">{{item.value}}</button>
+      </view>
+      <block wx:else>
+        <textarea wx:if="{{block.type === 'textarea'}}" class="control multiline" placeholder="{{block.placeholder}}" value="{{block.value}}" data-key="{{block.key}}" bindinput="edit" maxlength="500"/>
+        <input wx:else class="control" type="{{block.type}}" placeholder="{{block.placeholder}}" value="{{block.value}}" data-key="{{block.key}}" bindinput="edit"/>
+        <scroll-view wx:if="{{block.results.length}}" scroll-y class="results" style="height:{{block.results.length > 5 ? 340 : block.results.length * 68}}rpx">
+          <view wx:for="{{block.results}}" wx:key="*this" class="result" data-key="{{block.key}}" data-value="{{item}}" bindtap="pick">{{item}}</view>
+        </scroll-view>
+        <button wx:if="{{block.key === 'customCampus'}}" class="sub add" bindtap="addCampus">添加并选中</button>
+      </block>
+    </view>
+    <button wx:if="{{step === 2 && profile.event}}" class="chip selected" bindtap="clearEvent">已选：{{profile.event}} ×</button>
+    <view wx:for="{{summary}}" wx:key="label" class="summary"><view class="label">{{item.label}}</view><view>{{item.value}}</view></view>
+    <view class="footer">
+      <button wx:if="{{step > 0}}" class="sub" disabled="{{reading}}" bindtap="back">上一步</button>
+      <button wx:if="{{step === 6}}" class="sub" bindtap="next">跳过 Skip</button>
+      <button class="go" disabled="{{!ready}}" bindtap="next">{{step === 7 ? '开始使用' : step === 6 ? '预览画像' : '下一步'}}</button>
+    </view>
+  </view>
+</view>
