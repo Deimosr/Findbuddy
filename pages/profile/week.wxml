@@ -1,0 +1,17 @@
+<template name="week">
+  <view class="week-grid">
+    <view class="week-row week-header">
+      <text class="week-period"></text>
+      <text class="week-cell" wx:for="{{days}}" wx:key="*this">{{item}}</text>
+    </view>
+    <view class="week-row" wx:for="{{week}}" wx:for-item="row" wx:key="period">
+      <text class="week-period">{{row.period}}</text>
+      <block wx:for="{{row.cells}}" wx:for-item="cell" wx:key="value">
+        <button wx:if="{{editable}}" class="week-cell week-slot {{cell.active ? 'selected' : ''}}"
+          bindtap="toggle" data-key="time" data-value="{{cell.value}}" aria-label="{{cell.value}}{{cell.active ? '，已选' : '，未选'}}">{{cell.active ? '✓' : '·'}}</button>
+        <view wx:else class="week-cell week-slot {{cell.active ? 'selected' : ''}}"
+          aria-label="{{cell.value}}{{cell.active ? '，可用' : '，未选'}}">{{cell.active ? '✓' : '·'}}</view>
+      </block>
+    </view>
+  </view>
+</template>

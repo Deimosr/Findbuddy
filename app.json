@@ -4,7 +4,9 @@
     "pages/index/index",
     "pages/contests/contests",
     "pages/messages/messages",
-    "pages/profile/profile"
+    "pages/profile/profile",
+    "pages/profile/map",
+    "pages/profile/editor"
   ],
   "window": {
     "navigationBarTitleText": "竞赛搭子",

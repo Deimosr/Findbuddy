@@ -1,9 +1,8 @@
 const catalog = require('./catalog')
+const { grades, goals, hours } = require('./options')
 const {slots, recognize} = require('./schedule')
 const home = '/pages/index/index'
 const titles = ['先认识一下你','你在哪所高校就读？','你想参加哪类竞赛？','你能为团队承担哪些工作？','这次参赛，你最看重什么？','什么时候方便一起备赛？','再认识你一点','确认你的组队画像']
-const goals = ['积累首次参赛经验','学习新技能','完成可展示作品','争取奖项','验证创业想法','参与科研实践','认识长期队友','看具体项目再定']
-const hours = ['不足 3 小时','3–5 小时','6–9 小时','10–14 小时','15 小时及以上','暂不确定']
 const aliases = {'美赛':'美国大学生数学建模','大挑':'课外学术科技','小挑':'创业计划大赛','三创赛':'电子商务','电赛':'电子设计竞赛','研数模':'研究生数学建模','大广赛':'广告艺术','国赛':'全国大学生数学建模'}
 const schools = [...new Set([...Object.keys(catalog.schools),...catalog.names])]
 const events = [...new Set(catalog.events.flatMap(name=>{
@@ -39,7 +38,7 @@ Page({
   const search=(key,label,hint,results)=>({...input(key,label,hint),kind:'search',results})
   let blocks=[]
   switch(step){
-   case 0:blocks=[input('realName','真实姓名','请输入真实姓名'),choice('grade','年级',['大一','大二','大三','大四','研究生'],true),search('major','专业','输入专业关键词，例如计算机、设计',p.majorPicked?[]:find(catalog.majors,p.major)),input('phone','手机号码 · 必填','11 位手机号码','number'),input('qq','QQ 号 · 选填','请输入 QQ 号'),input('wechat','微信号 · 选填','请输入微信号')];break
+   case 0:blocks=[input('realName','真实姓名','请输入真实姓名'),choice('grade','年级',grades,true),search('major','专业','输入专业关键词，例如计算机、设计',p.majorPicked?[]:find(catalog.majors,p.major)),input('phone','手机号码 · 必填','11 位手机号码','number'),input('qq','QQ 号 · 选填','请输入 QQ 号'),input('wechat','微信号 · 选填','请输入微信号')];break
    case 1:blocks=[search('schoolQuery','搜索并选择学校','输入学校名称',p.school?[]:find(schools,p.schoolQuery))];if(p.school)blocks.push(choice('campus','方便到哪些校区？（必选，可多选）',[...(catalog.schools[p.school]||[]),...(p.customCampuses||[])]),input('customCampus','添加其他可到校区','输入校区名称'));break
    case 2:blocks=[choice('events','选择感兴趣的竞赛方向，可多选',catalog.dirs),search('eventQuery','搜索具体赛事（选填）','输入比赛名称或简称，如美赛、蓝桥杯',find(events,aliases[p.eventQuery]||p.eventQuery))];break
    case 3:blocks=[choice('skills','与你的赛事兴趣相关 · 可多选',skillsFor(p)),input('skillNote','补充我的技能（选填）','例如：我会用 Figma 制作交互原型','textarea')];break

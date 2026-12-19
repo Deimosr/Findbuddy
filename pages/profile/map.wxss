@@ -1,0 +1,161 @@
+@import "./profile.wxss";
+
+.map-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14rpx;
+  margin-bottom: 20rpx;
+}
+
+.map-instruction { color: #52647f; font-size: 25rpx; }
+
+.map-page .view-switch {
+  flex: none;
+  padding: 13rpx 16rpx;
+  border: 1rpx solid #dce8fb;
+  border-radius: 16rpx;
+  background: #fff;
+  color: #174ab2;
+  font-size: 23rpx;
+}
+
+.bubble-map {
+  position: relative;
+  height: 704rpx;
+  overflow: hidden;
+  border: 1rpx solid #dae7fb;
+  border-radius: 42rpx;
+  background:
+    radial-gradient(ellipse at 50% 51%, #e0eaff 0%, rgba(228, 238, 255, 0) 72%),
+    linear-gradient(150deg, #fbfdff 0%, #edf4ff 64%, #f8f5ff 100%);
+}
+
+.orbit {
+  position: absolute;
+  box-sizing: border-box;
+  top: 50%;
+  left: 50%;
+  border: 2rpx solid #d3e0f8;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.orbit-outer { width: 68%; height: 72%; border-style: dashed; }
+.orbit-inner { width: 57%; height: 61%; border-color: #dce7fa; }
+
+.center-bubble, .map-page .bubble {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+.center-bubble {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 211rpx;
+  height: 211rpx;
+  padding: 23rpx;
+  border: 9rpx solid #f2f7ff;
+  transform: translate(-50%, -50%);
+  transition: transform 320ms ease;
+  background: radial-gradient(circle at 30% 16%, #6798ff, #245cd9 59%, #1941a4 100%);
+  color: #fff;
+  box-shadow: 0 16rpx 35rpx rgba(46, 86, 172, .23);
+}
+
+.map-has-selection .center-bubble { transform: translate(-50%, -50%) scale(.91); }
+
+.center-name {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  max-width: 100%;
+  text-align: center;
+  word-break: break-all;
+  font-size: 38rpx;
+  font-weight: 700;
+  line-height: 1.17;
+}
+
+.bubble-position {
+  position: absolute;
+  z-index: 1;
+  width: 145rpx;
+  height: 145rpx;
+  margin: -72.5rpx 0 0 -72.5rpx;
+  transition: top 320ms ease, left 320ms ease, transform 320ms ease;
+}
+
+.bubble-selected { z-index: 2; }
+
+.map-page .bubble {
+  width: 100%;
+  height: 100%;
+  padding: 7rpx;
+  border: 2rpx solid rgba(255, 255, 255, .96);
+  box-shadow: 0 8rpx 20rpx rgba(47, 85, 147, .14);
+  animation: drift 5.5s ease-in-out infinite;
+}
+
+.bubble-position:nth-child(2n) .bubble { animation-delay: -2.5s; }
+.bubble-position:nth-child(3n) .bubble { animation-delay: -1.2s; }
+
+.map-page .bubble-selected .bubble {
+  animation-play-state: paused;
+  border: 3rpx solid currentColor;
+  box-shadow: 0 10rpx 28rpx rgba(47, 85, 147, .25);
+}
+
+.map-page .tone-blue { background: radial-gradient(circle at 30% 22%, #fff, #dceaff 76%); color: #1a4fa9; }
+.map-page .tone-violet { background: radial-gradient(circle at 30% 22%, #fff, #ede2ff 76%); color: #6138a3; }
+.map-page .tone-mint { background: radial-gradient(circle at 30% 22%, #fff, #d9f3e7 76%); color: #12684e; }
+.map-page .tone-peach { background: radial-gradient(circle at 30% 22%, #fff, #ffe8d0 76%); color: #8e4c16; }
+.map-page .tone-sky { background: radial-gradient(circle at 30% 22%, #fff, #d7f2fa 76%); color: #145c73; }
+.map-page .tone-rose { background: radial-gradient(circle at 30% 22%, #fff, #f9e1ed 76%); color: #873e67; }
+.map-page .tone-lime { background: radial-gradient(circle at 30% 22%, #fff, #e5efcf 76%); color: #476818; }
+.map-page .tone-iris { background: radial-gradient(circle at 30% 22%, #fff, #e2e5fc 76%); color: #444a99; }
+
+.bubble-icon { font-size: 27rpx; line-height: 1; margin-bottom: 5rpx; }
+.bubble-label, .bubble-summary {
+  display: block;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bubble-label { font-size: 23rpx; font-weight: 700; }
+.bubble-summary { max-width: 86%; margin-top: 4rpx; font-size: 20rpx; }
+.map-page .bubble-pressed { opacity: .75; }
+
+.selection-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20rpx;
+}
+
+.selection-copy { min-width: 0; }
+.selection-summary {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.selection-card .edit-button { min-width: 100rpx; min-height: 65rpx; }
+
+@keyframes drift {
+  0%, 100% { transform: translateY(-4rpx); }
+  50% { transform: translateY(4rpx); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .map-page .bubble { animation: none; }
+  .bubble-position, .center-bubble { transition: none; }
+}
