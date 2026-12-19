@@ -1,0 +1,59 @@
+<import src="./week.wxml" />
+
+<view class="portrait-page editor-page">
+  <view wx:if="{{ready && readOnly}}" class="portrait-card">
+    <view class="editor-title">{{title}}</view>
+    <view class="secondary">首次填写</view>
+    <view class="data-row" wx:for="{{rows}}" wx:for-item="row" wx:key="label">
+      <text class="row-label">{{row.label}}</text>
+      <view class="tags" wx:if="{{row.tags.length}}">
+        <text class="tag" wx:for="{{row.tags}}" wx:key="*this">{{item}}</text>
+      </view>
+      <text wx:else class="row-value {{row.value ? '' : 'empty'}}">{{row.value || '未填写'}}</text>
+    </view>
+    <block wx:if="{{showWeek}}">
+      <view class="time-label">{{timeLabel}}</view>
+      <template is="week" data="{{days: days, week: week, editable: false}}" />
+    </block>
+  </view>
+  <block wx:elif="{{ready}}">
+    <form bindsubmit="save">
+      <view class="portrait-card">
+        <view class="editor-title">{{title}}</view>
+        <view class="form-field" wx:for="{{form}}" wx:for-item="field" wx:for-index="fieldIndex" wx:key="key">
+          <view class="field-label">{{field.label}}<text wx:if="{{field.required}}" class="required"> *</text></view>
+          <block wx:if="{{field.kind === 'tags'}}">
+            <view class="tags">
+              <button wx:for="{{field.chips}}" wx:for-item="chip" wx:key="label"
+                class="tag choice {{chip.active ? 'selected' : ''}}" bindtap="toggle"
+                data-key="{{field.key}}" data-value="{{chip.label}}" aria-label="{{chip.label}}{{chip.active ? '，已选' : '，未选'}}">{{chip.label}}</button>
+            </view>
+            <view class="add-row" wx:if="{{field.custom}}">
+              <input class="field-control" maxlength="60" placeholder="{{field.hint}}" value="{{pending[field.key]}}"
+                data-key="{{field.key}}" bindinput="customInput" bindconfirm="addTag" confirm-type="done" aria-label="{{field.hint}}" />
+              <button class="edit-button add-button" data-key="{{field.key}}" bindtap="addTag">添加</button>
+            </view>
+          </block>
+          <block wx:elif="{{field.kind === 'week'}}">
+            <template is="week" data="{{days: days, week: week, editable: true}}" />
+            <button class="tag choice wait-choice {{draft.time[0] === '时间待定' ? 'selected' : ''}}"
+              data-key="time" data-value="时间待定" bindtap="toggle">时间待定</button>
+          </block>
+          <picker wx:elif="{{field.kind === 'picker'}}" range="{{field.choices}}" value="{{field.index}}"
+            data-key="{{field.key}}" data-index="{{fieldIndex}}" bindchange="pick">
+            <view class="field-control picker {{field.value ? '' : 'empty'}}">{{field.value || '请选择'}}<text>⌄</text></view>
+          </picker>
+          <textarea wx:elif="{{field.kind === 'textarea'}}" class="field-control note-control" name="{{field.key}}"
+            maxlength="-1" placeholder="{{field.hint}}" value="{{field.value}}" data-key="{{field.key}}" aria-label="{{field.label}}"
+            bindinput="input" />
+          <input wx:else class="field-control" name="{{field.key}}" type="{{field.type || 'text'}}"
+            maxlength="{{field.key === 'phone' ? 11 : (field.maxlength || -1)}}" placeholder="{{field.hint || '请输入' + field.label}}"
+            value="{{field.value}}" data-key="{{field.key}}" aria-label="{{field.label}}" bindinput="input" bindblur="commitInput" />
+        </view>
+        <text class="save-error" wx:if="{{error}}">{{error}}</text>
+      </view>
+      <button class="primary-button" form-type="submit">保存{{title}}</button>
+    </form>
+  </block>
+  <view wx:else class="portrait-card empty-card"><view class="card-title">暂无可编辑的画像</view></view>
+</view>

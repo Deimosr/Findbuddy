@@ -1,0 +1,38 @@
+<view class="portrait-page">
+  <block wx:if="{{ready}}">
+    <view class="identity">
+      <view class="identity-body">
+        <view class="avatar">{{initial}}</view>
+        <view class="identity-copy">
+          <view class="identity-name">{{name}}</view>
+          <view wx:if="{{background}}" class="identity-detail">{{background}}</view>
+        </view>
+      </view>
+    </view>
+
+    <navigator class="portrait-card profile-entry" url="/pages/profile/map" hover-class="entry-pressed">
+      <view class="card-icon">像</view>
+      <view class="entry-copy">
+        <view class="card-title">我的画像</view>
+        <view class="secondary">查看和更新组队资料</view>
+      </view>
+      <view class="entry-arrow" aria-hidden="true"></view>
+    </navigator>
+
+    <navigator class="portrait-card profile-entry" url="/pages/profile/editor?group=contact" hover-class="entry-pressed">
+      <view class="card-icon icon-contact">联</view>
+      <view class="entry-copy">
+        <view class="card-title">联系方式</view>
+        <view class="secondary">手机号、QQ 和微信号</view>
+      </view>
+      <view class="entry-arrow" aria-hidden="true"></view>
+    </navigator>
+  </block>
+
+  <view wx:else class="portrait-card empty-card">
+    <view class="card-title">{{loadError ? '资料读取失败' : '建立你的组队画像'}}</view>
+    <view class="secondary">{{loadError ? '请重新读取已保存的资料。' : '填写你的参赛方向、技能与空闲时间。'}}</view>
+    <button wx:if="{{loadError}}" class="primary-button" bindtap="loadProfile">重试</button>
+    <button wx:else class="primary-button" bindtap="startOnboarding">开始填写</button>
+  </view>
+</view>

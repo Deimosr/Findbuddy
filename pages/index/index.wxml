@@ -1,0 +1,46 @@
+<view class="home">
+  <view class="hero">
+    <view class="toolbar" style="padding-top: {{statusHeight}}px; height: {{toolbarHeight}}px;">
+      <view class="brand">
+        <view class="brand-mark">
+          <image class="brand-icon" src="/assets/icons/brand.png" mode="aspectFit" aria-hidden="true" />
+        </view>
+        <text>竞赛搭子</text>
+      </view>
+    </view>
+
+    <view class="hero-body">
+      <navigator class="notifications" url="/pages/messages/messages" open-type="switchTab" aria-label="消息">
+        <image class="notification-icon" src="/assets/icons/bell.png" mode="aspectFit" aria-hidden="true" />
+      </navigator>
+      <image class="hero-art" src="/assets/high-five.png" mode="aspectFit" aria-hidden="true" />
+      <view class="hero-copy">
+        <view class="headline">
+          <text class="headline-line">让合适的人，</text>
+          <text class="headline-line">补上关键位置。</text>
+        </view>
+        <text class="subtitle">高校竞赛智能组队与人才匹配平台</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="content">
+    <view class="actions">
+      <navigator class="action action-find" hover-class="action-pressed" url="/pages/contests/contests" open-type="switchTab">
+        <view class="action-icon"><image class="action-symbol" src="/assets/icons/search.png" mode="aspectFit" aria-hidden="true" /></view>
+        <text class="action-title">我想找队伍</text>
+        <text class="action-caption">发现适合的团队 <text aria-hidden="true">→</text></text>
+      </navigator>
+      <button class="action action-publish" hover-class="action-pressed" bindtap="onPublish">
+        <view class="action-icon"><image class="action-symbol" src="/assets/icons/send.png" mode="aspectFit" aria-hidden="true" /></view>
+        <text class="action-title">我是队长</text>
+        <text class="action-caption">发布缺口 <text aria-hidden="true">→</text></text>
+      </button>
+    </view>
+
+    <view class="recommendations">
+      <view class="section-title">推荐给我的队伍</view>
+      <view class="recommendation-space"></view>
+    </view>
+  </view>
+</view>

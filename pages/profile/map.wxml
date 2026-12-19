@@ -1,0 +1,39 @@
+<view class="portrait-page map-page">
+  <block wx:if="{{ready}}">
+    <view class="map-heading">
+      <text class="map-instruction">{{original ? '选择气泡回看资料' : '选择气泡查看或修改资料'}}</text>
+      <button class="view-switch" bindtap="switchView">{{original ? '返回当前画像' : '查看首次填写'}}</button>
+    </view>
+
+    <view class="bubble-map {{active ? 'map-has-selection' : ''}}">
+      <view class="orbit orbit-outer" aria-hidden="true"></view>
+      <view class="orbit orbit-inner" aria-hidden="true"></view>
+      <view class="center-bubble">
+        <text class="center-name">{{name}}</text>
+      </view>
+      <view wx:for="{{bubbles}}" wx:key="key" class="bubble-position {{item.selected ? 'bubble-selected' : ''}}" style="{{item.position}}">
+        <button class="bubble tone-{{item.tone}}" hover-class="bubble-pressed"
+          bindtap="selectDimension" data-group="{{item.key}}" aria-pressed="{{item.selected}}"
+          aria-label="{{item.title}}，{{item.summary}}{{item.selected ? '，已选中' : ''}}">
+          <text class="bubble-icon" aria-hidden="true">{{item.icon}}</text>
+          <text class="bubble-label">{{item.label}}</text>
+          <text class="bubble-summary">{{item.summary}}</text>
+        </button>
+      </view>
+    </view>
+
+    <view wx:if="{{active}}" class="portrait-card selection-card">
+      <view class="selection-copy">
+        <view class="card-title">{{active.title}}</view>
+        <view class="secondary selection-summary">{{active.summary}}</view>
+      </view>
+      <button class="edit-button" bindtap="openDimension">{{original ? '查看' : '编辑'}}</button>
+    </view>
+  </block>
+
+  <view wx:else class="portrait-card empty-card">
+    <view class="card-title">{{loadError ? '画像读取失败' : '还没有组队画像'}}</view>
+    <button wx:if="{{loadError}}" class="primary-button" bindtap="loadMap">重试</button>
+    <button wx:else class="primary-button" bindtap="startOnboarding">开始填写</button>
+  </view>
+</view>
